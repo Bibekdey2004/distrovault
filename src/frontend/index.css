@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Light mode */
+    --background: 0.97 0.005 240;
+    --foreground: 0.12 0.02 250;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.02 250;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.02 250;
+    --primary: 0.55 0.22 255;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0.01 240;
+    --secondary-foreground: 0.12 0.02 250;
+    --muted: 0.94 0.01 240;
+    --muted-foreground: 0.45 0.04 240;
+    --accent: 0.60 0.22 200;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.02 240;
+    --input: 0.88 0.02 240;
+    --ring: 0.55 0.22 255;
+
+    /* Chart tokens */
+    --chart-1: 0.60 0.22 255;
+    --chart-2: 0.65 0.20 200;
+    --chart-3: 0.70 0.15 170;
+    --chart-4: 0.50 0.20 280;
+    --chart-5: 0.75 0.18 160;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.04 250;
+    --sidebar-foreground: 0.95 0.01 240;
+    --sidebar-primary: 0.60 0.22 255;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.20 0.06 250;
+    --sidebar-accent-foreground: 0.95 0.01 240;
+    --sidebar-border: 0.25 0.06 250;
+    --sidebar-ring: 0.60 0.22 255;
+
+    /* Custom tokens */
+    --glow-primary: 0.60 0.22 255;
+    --node-online: 0.70 0.18 155;
+    --node-offline: 0.55 0.20 25;
+    --node-warning: 0.75 0.18 85;
+
+    /* Elevation shadows */
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-elevated: 0 8px 24px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .dark {
+    /* Dark mode — deep midnight navy */
+    --background: 0.095 0.022 252;
+    --foreground: 0.95 0.01 240;
+    --card: 0.135 0.028 252;
+    --card-foreground: 0.95 0.01 240;
+    --popover: 0.17 0.032 252;
+    --popover-foreground: 0.95 0.01 240;
+    --primary: 0.62 0.22 255;
+    --primary-foreground: 0.10 0.02 252;
+    --secondary: 0.18 0.04 252;
+    --secondary-foreground: 0.95 0.01 240;
+    --muted: 0.18 0.04 252;
+    --muted-foreground: 0.58 0.04 240;
+    --accent: 0.65 0.22 200;
+    --accent-foreground: 0.10 0.02 252;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.95 0 0;
+    --border: 0.22 0.04 252;
+    --input: 0.20 0.04 252;
+    --ring: 0.62 0.22 255;
+
+    /* Chart tokens */
+    --chart-1: 0.65 0.22 255;
+    --chart-2: 0.68 0.20 200;
+    --chart-3: 0.72 0.18 170;
+    --chart-4: 0.55 0.20 280;
+    --chart-5: 0.75 0.18 155;
+
+    /* Sidebar — slightly darker than card for depth */
+    --sidebar: 0.075 0.020 252;
+    --sidebar-foreground: 0.92 0.01 240;
+    --sidebar-primary: 0.62 0.22 255;
+    --sidebar-primary-foreground: 0.10 0.02 252;
+    --sidebar-accent: 0.155 0.035 252;
+    --sidebar-accent-foreground: 0.92 0.01 240;
+    --sidebar-border: 0.20 0.04 252;
+    --sidebar-ring: 0.62 0.22 255;
+
+    /* Custom tokens */
+    --glow-primary: 0.62 0.22 255;
+    --node-online: 0.72 0.18 155;
+    --node-offline: 0.60 0.20 25;
+    --node-warning: 0.75 0.18 85;
+
+    /* Elevation shadows — visible on dark bg */
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25);
+    --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.30);
+    --shadow-elevated: 0 8px 32px rgba(0,0,0,0.50), 0 2px 8px rgba(0,0,0,0.35);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  /* ── Elevation system ─────────────────────────────────────────── */
+
+  /* Base surface card — standard bg with shadow */
+  .card-surface {
+    background: oklch(var(--card));
+    box-shadow: var(--shadow-card);
+    @apply border border-border rounded-2xl;
+  }
+
+  /* Metric card — elevated surface with top-edge highlight */
+  .card-metric {
+    background: oklch(var(--card));
+    box-shadow: var(--shadow-card);
+    /* Subtle top-edge highlight for depth */
+    background-image: linear-gradient(
+      180deg,
+      oklch(var(--foreground) / 0.04) 0px,
+      transparent 40px
+    );
+    @apply border border-border rounded-2xl;
+  }
+
+  .card-metric:hover {
+    box-shadow: var(--shadow-card-hover);
+    @apply border-primary/25;
+  }
+
+  /* Elevated popover/modal surface */
+  .card-elevated {
+    background: oklch(var(--popover));
+    box-shadow: var(--shadow-elevated);
+    @apply border border-border/60 rounded-2xl;
+  }
+
+  /* ── Glassmorphism ────────────────────────────────────────────── */
+  .glass-card {
+    @apply backdrop-blur-md border border-white/10 rounded-2xl;
+    background: oklch(var(--card) / 0.6);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .glass-card-dark {
+    background: oklch(var(--card) / 0.85);
+    @apply backdrop-blur-xl border border-white/10 rounded-2xl;
+    box-shadow: var(--shadow-elevated), inset 0 1px 0 oklch(var(--foreground) / 0.06);
+  }
+
+  /* ── Glow effects ─────────────────────────────────────────────── */
+  .glow-primary {
+    box-shadow: 0 0 30px oklch(var(--primary) / 0.3), 0 0 60px oklch(var(--primary) / 0.1);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px oklch(var(--accent) / 0.3);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 24px oklch(var(--primary) / 0.55);
+  }
+
+  /* ── Hero background ──────────────────────────────────────────── */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(var(--primary) / 0.15), transparent),
+      radial-gradient(ellipse 50% 80% at 80% 100%, oklch(var(--accent) / 0.10), transparent),
+      oklch(var(--background));
+  }
+
+  /* ── Dot grid pattern ─────────────────────────────────────────── */
+  .dot-grid {
+    background-image: radial-gradient(oklch(var(--foreground) / 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── Section heading style ────────────────────────────────────── */
+  .section-heading {
+    @apply text-lg font-semibold text-foreground tracking-tight;
+  }
+
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-widest text-muted-foreground;
+  }
+
+  /* ── Node status colors ───────────────────────────────────────── */
+  .status-online { color: oklch(var(--node-online)); }
+  .status-offline { color: oklch(var(--node-offline)); }
+  .status-warning { color: oklch(var(--node-warning)); }
+
+  .bg-status-online {
+    background-color: oklch(var(--node-online) / 0.14);
+    border-color: oklch(var(--node-online) / 0.35);
+    color: oklch(var(--node-online));
+  }
+
+  .bg-status-offline {
+    background-color: oklch(var(--node-offline) / 0.14);
+    border-color: oklch(var(--node-offline) / 0.35);
+    color: oklch(var(--node-offline));
+  }
+
+  /* ── Scrollbar styling ────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(var(--muted-foreground) / 0.5); }
+
+  /* ── Animations ───────────────────────────────────────────────── */
+  .fade-in {
+    animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-in {
+    animation: slideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Pulsing status dot */
+  .pulse-dot {
+    animation: pulseDot 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+
+  /* Shimmer loading */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--muted) / 0.5) 25%,
+      oklch(var(--muted) / 0.85) 50%,
+      oklch(var(--muted) / 0.5) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position: 200% 0; }
+  }
+
+  /* Floating orbs */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  .float-1 { animation: float 6s ease-in-out infinite; }
+  .float-2 { animation: float 8s ease-in-out infinite 1s; }
+  .float-3 { animation: float 7s ease-in-out infinite 2s; }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(var(--primary)), oklch(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Scanning line */
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(400%); }
+  }
+
+  /* Progress glow */
+  .progress-glow {
+    box-shadow: 0 0 8px oklch(var(--primary) / 0.6);
+  }
+
+  /* ── Chart container ──────────────────────────────────────────── */
+  .chart-card {
+    background: oklch(var(--card));
+    box-shadow: var(--shadow-card);
+    background-image: linear-gradient(
+      180deg,
+      oklch(var(--foreground) / 0.03) 0px,
+      transparent 60px
+    );
+    @apply border border-border rounded-2xl p-6;
+  }
+
+  /* ── Inset highlight for top edge ────────────────────────────── */
+  .inset-highlight {
+    box-shadow: var(--shadow-card), inset 0 1px 0 oklch(var(--foreground) / 0.07);
+  }
+}
